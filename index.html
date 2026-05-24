@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terima Kasih, Kak | KOM C '25</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+            inter:   ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#020817',
+              900: '#0a0f1e',
+              800: '#0d1530',
+            },
+            accent: {
+              blue:   '#60a5fa',
+              purple: '#a78bfa',
+              indigo: '#818cf8',
+              soft:   '#c4b5fd',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body class="font-poppins text-white overflow-x-hidden" style="background-color:#020817;">
+
+  <!-- ══════════════════════════════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════════════════════════════ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4 px-6 md:px-12">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+
+      <!-- Brand -->
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+          <span class="text-xs font-bold text-white">PWL</span>
+        </div>
+        <span class="text-sm font-medium text-white/60 hidden sm:block">KOM C &rsquo;25</span>
+      </div>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#hero"    class="nav-link text-sm text-white/50 hover:text-white transition-colors duration-300">Beranda</a>
+        <a href="#materi"  class="nav-link text-sm text-white/50 hover:text-white transition-colors duration-300">Materi</a>
+        <a href="#pesan"   class="nav-link text-sm text-white/50 hover:text-white transition-colors duration-300">Pesan &amp; Kesan</a>
+        <a href="#galeri"  class="nav-link text-sm text-white/50 hover:text-white transition-colors duration-300">Galeri</a>
+        <a href="#penutup" class="nav-link text-sm text-white/50 hover:text-white transition-colors duration-300">Penutup</a>
+      </div>
+
+      <!-- Mobile Toggle -->
+      <button id="mobileMenuBtn" class="md:hidden text-white/60 hover:text-white transition-colors">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden mt-4 glass-dark rounded-2xl p-4">
+      <div class="flex flex-col gap-1">
+        <a href="#hero"    class="mobile-nav-link text-sm text-white/70 hover:text-white py-2 px-3 rounded-lg hover:bg-white/5 transition-all">Beranda</a>
+        <a href="#materi"  class="mobile-nav-link text-sm text-white/70 hover:text-white py-2 px-3 rounded-lg hover:bg-white/5 transition-all">Materi</a>
+        <a href="#pesan"   class="mobile-nav-link text-sm text-white/70 hover:text-white py-2 px-3 rounded-lg hover:bg-white/5 transition-all">Pesan &amp; Kesan</a>
+        <a href="#galeri"  class="mobile-nav-link text-sm text-white/70 hover:text-white py-2 px-3 rounded-lg hover:bg-white/5 transition-all">Galeri</a>
+        <a href="#penutup" class="mobile-nav-link text-sm text-white/70 hover:text-white py-2 px-3 rounded-lg hover:bg-white/5 transition-all">Penutup</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SECTION 1 · HERO
+  ══════════════════════════════════════════════════════════════ -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+
+    <div class="hero-bg absolute inset-0 z-0"></div>
+
+    <!-- Orbs -->
+    <div class="orb orb-1 absolute top-1/4 left-1/4 w-96 h-96 rounded-full opacity-20"></div>
+    <div class="orb orb-2 absolute bottom-1/4 right-1/4 w-64 h-64 rounded-full opacity-15"></div>
+    <div class="orb orb-3 absolute top-1/2 left-1/2 w-80 h-80 rounded-full opacity-10"></div>
+
+    <!-- Grid -->
+    <div class="grid-overlay absolute inset-0 z-1 opacity-30"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 glass px-4 py-2 rounded-full mb-8 opacity-0"
+           style="animation: fadeUp 0.8s ease 0.2s forwards;">
+        <div class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
+        <span class="text-xs font-inter text-white/60 tracking-widest uppercase">
+          Praktikum Pemrograman Web Lanjutan &middot; KOM C &rsquo;25 &middot; 2025/2026
+        </span>
+      </div>
+
+      <!-- Heading -->
+      <h1 class="text-6xl md:text-8xl lg:text-9xl font-bold leading-none mb-6 opacity-0"
+          style="animation: fadeUp 1s ease 0.4s forwards;">
+        <span class="block text-white">Terima</span>
+        <span class="gradient-text block">Kasih, Kak.</span>
+      </h1>
+
+      <!-- Subtitle -->
+      <div class="mb-10 opacity-0" style="animation: fadeUp 1s ease 0.7s forwards;">
+        <p class="text-base md:text-lg text-white/55 font-light leading-relaxed max-w-2xl mx-auto font-inter">
+          Untuk semua ilmu, kesabaran, dan&nbsp;
+          <span class="text-white/85 font-medium">satu semester yang penuh cerita</span>
+          &nbsp;di praktikum PWL.
+        </p>
+      </div>
+
+      <!-- Quote chip -->
+      <div class="glass px-6 py-4 rounded-2xl mb-12 max-w-lg mx-auto opacity-0"
+           style="animation: fadeUp 1s ease 1s forwards;">
+        <p class="text-sm text-white/45 font-inter italic leading-relaxed">
+          "Dari yang tidak tahu apa-apa tentang Laravel, hingga bisa membuat project
+          sendiri — semua berkat bimbingan kakak."
+        </p>
+      </div>
+
+      <!-- CTA -->
+      <div class="opacity-0" style="animation: fadeUp 1s ease 1.2s forwards;">
+        <a href="#materi"
+           class="scroll-down-btn group inline-flex items-center gap-3 glass-hover px-8 py-4 rounded-full text-sm font-medium text-white/75 hover:text-white transition-all duration-300">
+          <span>Scroll Down</span>
+          <div class="w-6 h-6 rounded-full border border-white/25 flex items-center justify-center group-hover:border-white/60 transition-colors">
+            <i data-lucide="chevron-down" class="w-3 h-3 scroll-arrow"></i>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll line -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 opacity-30">
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SECTION 2 · MATERI
+  ══════════════════════════════════════════════════════════════ -->
+  <section id="materi" class="relative py-24 md:py-36 px-6 overflow-hidden">
+
+    <div class="absolute top-0 right-0 w-1/2 h-full opacity-5 pointer-events-none"
+         style="background:radial-gradient(ellipse at top right,#818cf8 0%,transparent 70%);"></div>
+
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Header -->
+      <div class="text-center mb-20 reveal-element">
+        <div class="inline-flex items-center gap-2 mb-6 glass px-4 py-2 rounded-full">
+          <i data-lucide="book-open" class="w-4 h-4 text-blue-400"></i>
+          <span class="text-xs font-inter text-white/55 tracking-wider uppercase">Perjalanan Belajar</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Yang Kami Pelajari</h2>
+        <p class="text-white/45 font-inter text-sm max-w-md mx-auto leading-relaxed">
+          Satu semester, dua belas topik, dan tak terhitung jumlah error yang kami hadapi bersama.
+        </p>
+      </div>
+
+      <!-- Cards grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-16">
+
+        <!-- 01 Laravel Install -->
+        <div class="skill-card reveal-element" style="--delay:0.05s">
+          <div class="skill-card-inner glass-card rounded-2xl p-5 group cursor-default">
+            <div class="w-10 h-10 rounded-xl bg-red-500/15 flex items-center justify-center mb-4 group-hover:bg-red-500/25 transition-colors">
+              <i data-lucide="terminal" class="w-5 h-5 text-red-400"></i>
+            </div>
+            <h3 class="text-sm font-semibold text-white mb-1">Laravel</h3>
+            <p class="text-xs text-white/35 font-inter">Installation &amp; Setup</p>
+            <div class="mt-3 flex items-center gap-1">
+              <div class="h-0.5 flex-1 bg-red-500/25 rounded"></div>
+              <div class="h-0.5 w-2 bg-red-500/60 rounded"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02 MVC -->
+        <div class="skill-card reveal-element" style="--delay:0.1s">
+          <div class="skill-card-inner glass-card rounded-2xl p-5 group cursor-default">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/15 flex items-center justify-center mb-4 group-hover:bg-blue-500/25 transition-colors">
+              <i data-lucide="layers" class="w-5 h-5 text-blue-400"></i>
+            </div>
+            <h3 class="text-sm font-semibold text-white mb-1">MVC</h3>
+            <p class="text-xs text-white/35 font-inter">Architecture Concept</p>
+            <div class="mt-3 flex items-center gap-1">
+              <div class="h-0.5 flex-1 bg-blue-500/25 rounded"></div>
+              <div class="h-0.5 w-2 bg-blue-500/60 rounded"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 03 Blade -->
+        <div class="skill-card reveal-element" style="--delay:0.15s">
+          <div class="skill-card-inner glass-card rounded-2xl p-5 group cursor-default">
+            <div class="w-10 h-10 rounded-xl bg-orange-500/15 flex items-center justify-center mb-4 group-hover:bg-orange-500/25 transition-colors">
+              <i data-lucide="file-code" class="w-5 h-5 text-orange-400"></i>
+            </div>
+            <h3 class="text-sm font-semibold text-white mb-1">Blade</h3>
+            <p class="text-xs text-white/35 font-inter">Templating Engine</p>
+            <div class="mt-3 flex items-center gap-1">
+              <div class="h-0.5 flex-1 bg-orange-500/25 rounded"></div>
+              <div class="h-0.5 w-2 bg-orange-500/60 rounded"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 04 Tailwind -->
+        <div class="skill-card reveal-element" style="--delay:0.2s">
+          <div class="skill-card-inner glass-card rounded-2xl p-5 group cursor-default">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 flex items-center justify-center mb-4 group-hover:bg-cyan-500/25 transition-colors">
+              <i data-lucide="palette" class="w-5 h-5 text-cyan-400"></i>
+            </div>
+            <h3 class="text-sm font-semibold text-white mb-1">Tailwind CSS</h3>
+            <p class="text-xs text-white/35 font-inter">Utility-First CSS</p>
+            <div class="mt-3 flex items-center gap-1">
+              <div class="h-0.5 flex-1 bg-cyan-500/25 rounded"></div>
+              <div class="h-0.5 w-2 bg-cyan-500/60 rounded"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 05 Route & Controller -->
+        <div class="skill-card reveal-element" style="--delay:0.25s">
+          <div class="skill-card-inner glass-card rounded-2xl p-5 group cursor-default">
+            <div class="w-10 h-10 rounded-xl bg-green-500/15 flex items-center justify-center mb-4 group-hover:bg-green-500/25 transition-colors">
+              <i data-lucide="route" class="w-5 h-5 text-green-400"></i>
+            </div>
+            <h3 class="text-sm font-semibold text-white mb-1">Route</h3>
+            <p class="text-xs text-white/35 font-inter">&amp; Controller</p>
+            <div class="mt-3 flex items-center gap-1">
+              <div class="h-0.5 flex-1 bg-green-500/25 rounded"></div>
+              <div class="h-0.5 w-2 bg-green-500/60 rounded"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 06 GitHub -->
+        <div class="skill-card reveal-element" style="--delay:0.3s">
+          <div class="skill-card-inner glass-card rounded-2xl p-5 group cursor-default">
+            <div class="w-10 h-10 rounded-xl bg-gray-500/20 flex items-center justify-center mb-4 group-hover:bg-gray-500/30 transition-colors">
+              <i data-lucide="github" class="w-5 h-5 text-gray-300"></i>
+            </div>
+            <h3 class="text-sm font-semibold text-white mb-1">GitHub</h3>
+            <p class="text-xs text-white/35 font-inter">Clone Project</p>
+            <div class="mt-3 flex items-center gap-1">
+              <div class="h-0.5 flex-1 bg-gray-500/25 rounded"></div>
+              <div class="h-0.5 w-2 bg-gray-500/50 rounded"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 07 Model & Migration -->
+        <div class="skill-card reveal-element" style="--delay:0.35s">
+          <div class="skill-card-inner glass-card rounded-2xl p-5 group cursor-default">
+            <div class="w-10 h-10 rounded-xl bg-yellow-500/15 flex items-center justify-center mb-4 group-hover:bg-yellow-500/25 transition-colors">
+              <i data-lucide="database" class="w-5 h-5 text-yellow-400"></i>
+            </div>
+            <h3 class="text-sm font-semibold text-white mb-1">Model</h3>
+            <p class="text-xs text-white/35 font-inter">&amp; Migration</p>
+            <div class="mt-3 flex items-center gap-1">
+              <div class="h-0.5 flex-1 bg-yellow-500/25 rounded"></div>
+              <div class="h-0.5 w-2 bg-yellow-500/60 rounded"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 08 Seeder & Factory -->
+        <div class="skill-card reveal-element" style="--delay:0.4s">
+          <div class="skill-card-inner glass-card rounded-2xl p-5 group cursor-default">
+            <div class="w-10 h-10 rounded-xl bg-pink-500/15 flex items-center justify-center mb-4 group-hover:bg-pink-500/25 transition-colors">
+              <i data-lucide="shuffle" class="w-5 h-5 text-pink-400"></i>
+            </div>
+            <h3 class="text-sm font-semibold text-white mb-1">Seeder</h3>
+            <p class="text-xs text-white/35 font-inter">&amp; Factory</p>
+            <div class="mt-3 flex items-center gap-1">
+              <div class="h-0.5 flex-1 bg-pink-500/25 rounded"></div>
+              <div class="h-0.5 w-2 bg-pink-500/60 rounded"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 09 Eloquent ORM -->
+        <div class="skill-card reveal-element" style="--delay:0.45s">
+          <div class="skill-card-inner glass-card rounded-2xl p-5 group cursor-default">
+            <div class="w-10 h-10 rounded-xl bg-violet-500/15 flex items-center justify-center mb-4 group-hover:bg-violet-500/25 transition-colors">
+              <i data-lucide="link-2" class="w-5 h-5 text-violet-400"></i>
+            </div>
+            <h3 class="text-sm font-semibold text-white mb-1">Eloquent</h3>
+            <p class="text-xs text-white/35 font-inter">ORM</p>
+            <div class="mt-3 flex items-center gap-1">
+              <div class="h-0.5 flex-1 bg-violet-500/25 rounded"></div>
+              <div class="h-0.5 w-2 bg-violet-500/60 rounded"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10 Relationship -->
+        <div class="skill-card reveal-element" style="--delay:0.5s">
+          <div class="skill-card-inner glass-card rounded-2xl p-5 group cursor-default">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/15 flex items-center justify-center mb-4 group-hover:bg-indigo-500/25 transition-colors">
+              <i data-lucide="git-branch" class="w-5 h-5 text-indigo-400"></i>
+            </div>
+            <h3 class="text-sm font-semibold text-white mb-1">Relationship</h3>
+            <p class="text-xs text-white/35 font-inter">Eloquent</p>
+            <div class="mt-3 flex items-center gap-1">
+              <div class="h-0.5 flex-1 bg-indigo-500/25 rounded"></div>
+              <div class="h-0.5 w-2 bg-indigo-500/60 rounded"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11 Middleware -->
+        <div class="skill-card reveal-element" style="--delay:0.55s">
+          <div class="skill-card-inner glass-card rounded-2xl p-5 group cursor-default">
+            <div class="w-10 h-10 rounded-xl bg-teal-500/15 flex items-center justify-center mb-4 group-hover:bg-teal-500/25 transition-colors">
+              <i data-lucide="shield-check" class="w-5 h-5 text-teal-400"></i>
+            </div>
+            <h3 class="text-sm font-semibold text-white mb-1">Middleware</h3>
+            <p class="text-xs text-white/35 font-inter">Auth &amp; Guard</p>
+            <div class="mt-3 flex items-center gap-1">
+              <div class="h-0.5 flex-1 bg-teal-500/25 rounded"></div>
+              <div class="h-0.5 w-2 bg-teal-500/60 rounded"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12 CRUD -->
+        <div class="skill-card reveal-element" style="--delay:0.6s">
+          <div class="skill-card-inner glass-card rounded-2xl p-5 group cursor-default">
+            <div class="w-10 h-10 rounded-xl bg-rose-500/15 flex items-center justify-center mb-4 group-hover:bg-rose-500/25 transition-colors">
+              <i data-lucide="pen-square" class="w-5 h-5 text-rose-400"></i>
+            </div>
+            <h3 class="text-sm font-semibold text-white mb-1">CRUD</h3>
+            <p class="text-xs text-white/35 font-inter">Full Operations</p>
+            <div class="mt-3 flex items-center gap-1">
+              <div class="h-0.5 flex-1 bg-rose-500/25 rounded"></div>
+              <div class="h-0.5 w-2 bg-rose-500/60 rounded"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- end grid -->
+
+      <!-- Note -->
+      <div class="text-center reveal-element">
+        <div class="glass inline-block px-8 py-5 rounded-2xl max-w-2xl">
+          <div class="flex items-start gap-3">
+            <i data-lucide="heart" class="w-4 h-4 text-rose-400 fill-rose-400 mt-0.5 flex-shrink-0"></i>
+            <p class="text-sm text-white/55 font-inter leading-relaxed text-left">
+              Kami bukan hanya belajar coding, tapi juga belajar
+              <span class="text-white/85 font-medium">menghadapi error</span>
+              dan proses dengan sabar. Setiap
+              <code class="text-blue-400 bg-blue-400/10 px-1 rounded text-xs">php artisan</code>
+              yang kami ketik, ada semangat yang kakak berikan di baliknya.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SECTION 3 · PESAN & KESAN
+  ══════════════════════════════════════════════════════════════ -->
+  <section id="pesan" class="relative py-24 md:py-36 px-6 overflow-hidden">
+
+    <div class="absolute inset-0 z-0 pointer-events-none"
+         style="background:radial-gradient(ellipse at 20% 50%,rgba(139,92,246,0.06) 0%,transparent 60%),radial-gradient(ellipse at 80% 50%,rgba(96,165,250,0.06) 0%,transparent 60%);"></div>
+
+    <div class="max-w-4xl mx-auto relative z-10">
+
+      <!-- Header -->
+      <div class="text-center mb-16 reveal-element">
+        <div class="inline-flex items-center gap-2 mb-6 glass px-4 py-2 rounded-full">
+          <i data-lucide="heart-handshake" class="w-4 h-4 text-rose-400"></i>
+          <span class="text-xs font-inter text-white/55 tracking-wider uppercase">Pesan &amp; Kesan</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
+          Surat Kecil<br/>
+          <span class="gradient-text">Dari Kami</span>
+        </h2>
+        <p class="text-white/35 font-inter text-sm">Sebuah surat terbuka dengan segala ketulusan hati.</p>
+      </div>
+
+      <!-- Letter card -->
+      <div class="letter-card rounded-3xl overflow-hidden reveal-element">
+
+        <!-- Letter top bar -->
+        <div class="letter-header px-8 md:px-12 py-8 border-b border-white/5">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <p class="text-xs text-white/35 font-inter mb-1 tracking-wider uppercase">Kepada Yth.</p>
+              <h3 class="text-xl font-semibold text-white">Kak Davina Caecilia Marpaung - Aslab PWL</h3>
+              <p class="text-sm text-white/45 font-inter mt-1">Mata Kuliah Pemrograman Web Lanjutan</p>
+            </div>
+            <div class="hidden sm:block flex-shrink-0">
+              <div class="glass rounded-xl px-4 py-3 text-center">
+                <div class="text-2xl mb-1">💙</div>
+                <p class="text-xs text-white/35 font-inter">Dari</p>
+                <p class="text-xs text-white/65 font-semibold">KOM C &rsquo;25</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Letter body -->
+        <div class="px-8 md:px-12 py-10 space-y-8">
+
+          <!-- P1 -->
+          <p class="reveal-letter text-white/70 font-inter text-sm md:text-[15px] leading-[1.95] font-light">
+            <span class="text-white font-medium">Kak,</span> terima kasih karena selama praktikum ini kakak tidak pernah
+            mempersulit kami. Tugas yang diberikan pun tidak memberatkan — bahkan dalam satu semester kami hanya mendapat
+            dua tugas. Namun justru di balik kesederhanaan itu, kami belajar
+            <span class="text-accent-blue">lebih banyak dari yang kami kira.</span>
+          </p>
+
+          <!-- P2 — topik highlight -->
+          <div class="reveal-letter glass rounded-2xl p-5 border-l-2 border-indigo-500/40">
+            <p class="text-white/50 font-inter text-xs mb-3 tracking-wider uppercase">Yang kami pelajari bersama</p>
+            <p class="text-white/70 font-inter text-sm leading-[1.95] font-light">
+              Dari instalasi Laravel untuk pertama kalinya, memahami arsitektur
+              <span class="text-accent-soft font-medium">MVC</span>, belajar
+              <span class="text-accent-soft font-medium">Blade Templating</span> dan
+              <span class="text-accent-soft font-medium">Tailwind CSS</span>,
+              hingga memahami bagaimana <span class="text-accent-soft font-medium">Route dan Controller</span> bekerja.
+              Berlanjut ke <span class="text-accent-soft font-medium">Model, Migration, Seeder, Factory</span>,
+              lalu masuk ke dunia <span class="text-accent-soft font-medium">Eloquent ORM, Relationship, Middleware</span>,
+              dan akhirnya mengimplementasikan <span class="text-accent-soft font-medium">CRUD</span> secara lengkap.
+              Semua itu kami pelajari dari nol bersama kakak.
+            </p>
+          </div>
+
+          <!-- P3 -->
+          <p class="reveal-letter text-white/70 font-inter text-sm md:text-[15px] leading-[1.95] font-light">
+            Ketika kami mengalami error atau kebingungan, kakak selalu berusaha membantu. Walaupun terkadang
+            penjelasannya terasa cepat, kami mengerti — kakak juga seorang mahasiswa semester atas yang pasti
+            punya banyak kesibukan sendiri. Karena itu,
+            <span class="text-white font-medium">kami sering merekam sesi Zoom dan Google Meet</span>
+            agar kakak tidak perlu terlalu sering mengulang, dan agar ilmu yang kakak bagikan bisa kami
+            pelajari lagi dengan tenang.
+          </p>
+
+          <!-- P4 -->
+          <p class="reveal-letter text-white/70 font-inter text-sm md:text-[15px] leading-[1.95] font-light">
+            UAS yang diberikan pun benar-benar sesuai dengan apa yang sudah kami pelajari — tidak ada jebakan,
+            tidak ada yang dibuat untuk mempersulit. Itu justru yang membuat kami sadar, bahwa kakak memang
+            <span class="text-white font-medium">peduli terhadap proses belajar kami</span>,
+            bukan sekadar menyelesaikan kewajiban sebagai aslab.
+          </p>
+
+          <!-- Quote -->
+          <div class="reveal-letter text-center py-2">
+            <p class="text-4xl text-white/8 font-poppins leading-none">"</p>
+            <p class="text-base md:text-lg text-white/55 font-poppins font-light italic leading-relaxed px-4 -mt-2">
+              Terima kasih karena sudah menjadi aslab yang baik,
+              <span class="text-white/80">sabar</span>, dan
+              <span class="text-white/80">peduli</span> terhadap kami.
+            </p>
+            <p class="text-4xl text-white/8 font-poppins leading-none text-right">"</p>
+          </div>
+
+          <!-- Doa -->
+          <div class="reveal-letter glass rounded-2xl p-6" style="background:rgba(129,140,248,0.04); border-color:rgba(129,140,248,0.12);">
+            <div class="flex items-center gap-2 mb-5">
+              <i data-lucide="sparkles" class="w-4 h-4 text-yellow-400"></i>
+              <p class="text-xs text-white/45 font-inter tracking-wider uppercase">Doa dari KOM C &rsquo;25</p>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-start gap-3">
+                <div class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-[7px] flex-shrink-0"></div>
+                <p class="text-white/65 font-inter text-sm leading-relaxed">Semoga kuliah kakak selalu dipermudah dan diberi kelancaran di setiap langkahnya.</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-1.5 h-1.5 rounded-full bg-purple-400 mt-[7px] flex-shrink-0"></div>
+                <p class="text-white/65 font-inter text-sm leading-relaxed">Semoga selalu diberi kesehatan, kekuatan, dan semangat yang tidak pernah padam.</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-[7px] flex-shrink-0"></div>
+                <p class="text-white/65 font-inter text-sm leading-relaxed">Semoga bisa lulus tepat waktu dengan hasil yang terbaik dan membanggakan.</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-1.5 h-1.5 rounded-full bg-purple-400 mt-[7px] flex-shrink-0"></div>
+                <p class="text-white/65 font-inter text-sm leading-relaxed">Semoga cita-cita kakak tercapai dan sukses menanti di setiap langkah ke depan.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- P5 -->
+          <p class="reveal-letter text-white/70 font-inter text-sm md:text-[15px] leading-[1.95] font-light">
+            Dan kalau suatu hari nanti kami bisa
+            <span class="text-white font-medium">membantu orang lain dengan sabar</span>
+            seperti kakak membantu kami — itu artinya apa yang kakak ajarkan benar-benar berhasil
+            sampai kepada kami. Bukan hanya tentang kode, tapi juga tentang cara bersikap dan berbagi ilmu.
+          </p>
+
+          <!-- Final -->
+          <div class="reveal-letter text-center pt-2">
+            <p class="text-white/40 font-inter text-sm mb-4">Sekali lagi, dari lubuk hati yang paling dalam —</p>
+            <p class="text-2xl md:text-3xl font-bold gradient-text">Terima kasih banyak, Kak. 🙏</p>
+            <p class="text-white/35 font-inter text-xs mt-3">Untuk satu semester yang tidak akan kami lupakan.</p>
+          </div>
+
+        </div>
+        <!-- end letter body -->
+
+        <!-- Letter footer -->
+        <div class="letter-footer px-8 md:px-12 py-6 border-t border-white/5">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs text-white/25 font-inter mb-1 tracking-wider uppercase">Hormat Kami,</p>
+              <p class="text-white/75 font-semibold">KOM C &rsquo;25</p>
+              <p class="text-white/35 font-inter text-xs mt-0.5">Pemrograman Web Lanjutan &middot; 2025/2026</p>
+            </div>
+            <div class="flex items-center gap-2 text-white/20 text-xs font-inter">
+              <i data-lucide="heart" class="w-3 h-3 text-rose-400/50 fill-rose-400/50"></i>
+              <span>Dengan sepenuh hati</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- end letter card -->
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SECTION 4 · GALERI
+       Hanya 3 gambar yang tersedia:
+         1. gmeet-session.png  → Screenshot GMeet (Davina presentasi)
+         2. materi-migration.png → Screenshot share screen Notion Migration
+         3. materi-relationship.png → Screenshot share screen Notion Relationship
+  ══════════════════════════════════════════════════════════════ -->
+  <section id="galeri" class="relative py-24 md:py-36 px-6 overflow-hidden">
+
+    <div class="absolute inset-0 z-0 pointer-events-none"
+         style="background:radial-gradient(ellipse at center bottom,rgba(96,165,250,0.04) 0%,transparent 60%);"></div>
+
+    <div class="max-w-5xl mx-auto relative z-10">
+
+      <!-- Header -->
+      <div class="text-center mb-16 reveal-element">
+        <div class="inline-flex items-center gap-2 mb-6 glass px-4 py-2 rounded-full">
+          <i data-lucide="camera" class="w-4 h-4 text-purple-400"></i>
+          <span class="text-xs font-inter text-white/55 tracking-wider uppercase">Kenangan Bersama</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
+          Galeri <span class="gradient-text">Praktikum</span>
+        </h2>
+        <p class="text-white/40 font-inter text-sm max-w-xs mx-auto leading-relaxed">
+          Potongan momen dari layar yang kami rekam — karena kami tidak ingin melewatkan satu penjelasan pun.
+        </p>
+      </div>
+
+      <!-- ── GALLERY GRID (3 gambar) ── -->
+      <div class="gallery-3-grid">
+
+        <!-- ────────────────────────────────────────────────────── -->
+        <!-- CARD 1 — BESAR (featured) · Screenshot GMeet session  -->
+        <!-- Nama file: assets/images/gmeet-session.png            -->
+        <!-- ────────────────────────────────────────────────────── -->
+        <div class="g-card g-card--featured reveal-element" style="--delay:0.05s">
+          <div class="g-inner group">
+
+            <!-- Gambar nyata -->
+            <img
+              src="assets/images/gmeet-session.png"
+              alt="Sesi Google Meet Praktikum PWL — KOM C 2025"
+              class="g-img"
+            />
+
+            <!-- Badge materi -->
+            <div class="g-badge">
+              <i data-lucide="video" class="w-3 h-3"></i>
+              <span>Google Meet</span>
+            </div>
+
+            <!-- Hover overlay -->
+            <div class="g-overlay">
+              <div class="g-overlay-body">
+                <p class="g-overlay-title">Sesi Praktikum Online</p>
+                <p class="g-overlay-sub">
+                  "Di sini kami belajar, bertanya, dan sesekali panik saat tampilan kami berbeda dengan punya kakak."
+                </p>
+              </div>
+            </div>
+
+            <!-- Bottom strip -->
+            <div class="g-strip">
+              <span class="g-strip-title">Sesi GMeet Praktikum PWL</span>
+              <span class="g-strip-meta">KOM C &rsquo;25 &middot; 2025/2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ────────────────────────────────────────────────────── -->
+        <!-- CARD 2 — Screenshot Notion share screen · Migration   -->
+        <!-- Nama file: assets/images/materi-migration.png         -->
+        <!-- ────────────────────────────────────────────────────── -->
+        <div class="g-card reveal-element" style="--delay:0.15s">
+          <div class="g-inner group">
+
+            <img
+              src="assets/images/materi-migration.png"
+              alt="Materi Migration — Praktikum PWL"
+              class="g-img"
+            />
+
+            <div class="g-badge" style="background:rgba(251,191,36,0.15);border-color:rgba(251,191,36,0.25);color:rgba(251,191,36,0.9);">
+              <i data-lucide="database" class="w-3 h-3"></i>
+              <span>Migration</span>
+            </div>
+
+            <div class="g-overlay">
+              <div class="g-overlay-body">
+                <p class="g-overlay-title">Materi Migration</p>
+                <p class="g-overlay-sub">
+                  "php artisan migrate — perintah yang selalu bikin dag-dig-dug pertama kali."
+                </p>
+              </div>
+            </div>
+
+            <div class="g-strip">
+              <span class="g-strip-title">Perintah &amp; Konsep Migration</span>
+              <span class="g-strip-meta">database/migrations</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ────────────────────────────────────────────────────── -->
+        <!-- CARD 3 — Screenshot Notion share screen · Relationship -->
+        <!-- Nama file: assets/images/materi-relationship.png      -->
+        <!-- ────────────────────────────────────────────────────── -->
+        <div class="g-card reveal-element" style="--delay:0.25s">
+          <div class="g-inner group">
+
+            <img
+              src="assets/images/materi-relationship.png"
+              alt="Materi Relationship — Praktikum PWL"
+              class="g-img"
+            />
+
+            <div class="g-badge" style="background:rgba(139,92,246,0.15);border-color:rgba(139,92,246,0.25);color:rgba(167,139,250,0.9);">
+              <i data-lucide="git-branch" class="w-3 h-3"></i>
+              <span>Relationship</span>
+            </div>
+
+            <div class="g-overlay">
+              <div class="g-overlay-body">
+                <p class="g-overlay-title">Eloquent Relationship</p>
+                <p class="g-overlay-sub">
+                  "hasMany, belongsTo — relasi antar tabel yang awalnya membingungkan, kini kami pahami."
+                </p>
+              </div>
+            </div>
+
+            <div class="g-strip">
+              <span class="g-strip-title">Relationship &amp; Eloquent ORM</span>
+              <span class="g-strip-meta">hasMany &middot; belongsTo</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- end gallery-3-grid -->
+
+      <!-- Bottom quote -->
+      <div class="text-center mt-12 reveal-element">
+        <div class="inline-block glass px-8 py-5 rounded-2xl max-w-lg">
+          <p class="text-white/45 font-inter text-sm italic leading-relaxed">
+            "Di balik setiap
+            <span class="text-red-400/70">ErrorException</span> yang muncul di layar,
+            ada proses belajar yang kami lewati bersama —
+            <span class="text-white/65">dan kakak selalu ada untuk membantu kami melewatinya.</span>"
+          </p>
+          <div class="mt-3 flex items-center justify-center gap-2">
+            <div class="h-px w-8 bg-white/10"></div>
+            <span class="text-white/20 font-inter text-xs">KOM C &rsquo;25</span>
+            <div class="h-px w-8 bg-white/10"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SECTION 5 · PENUTUP
+  ══════════════════════════════════════════════════════════════ -->
+  <section id="penutup" class="relative min-h-screen flex flex-col items-center justify-center py-24 px-6 overflow-hidden">
+
+    <div class="absolute inset-0 z-0 closing-bg"></div>
+    <div class="stars-container absolute inset-0 pointer-events-none" id="starsContainer"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto text-center w-full">
+
+      <!-- Emoji -->
+      <div class="mb-10 reveal-element">
+        <div class="inline-flex items-center gap-5 text-4xl">
+          <span class="floating-emoji" style="--i:0">🙏</span>
+          <span class="floating-emoji" style="--i:1">💙</span>
+          <span class="floating-emoji" style="--i:2">✨</span>
+        </div>
+      </div>
+
+      <!-- Main closing text -->
+      <div class="reveal-element mb-10">
+        <p class="text-white/35 font-inter text-xs tracking-widest uppercase mb-6">Penutup</p>
+        <h2 class="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
+          <span class="text-white">Terima kasih untuk</span><br/>
+          <span class="gradient-text">semua ilmu, waktu,</span><br/>
+          <span class="text-white">dan kesabaran.</span>
+        </h2>
+        <p class="text-white/45 font-inter text-base md:text-lg leading-relaxed max-w-lg mx-auto">
+          Selama satu semester ini, kakak bukan hanya mengajarkan kami cara membangun aplikasi web —
+          tapi juga cara menghadapi proses dengan tenang dan sabar.
+        </p>
+      </div>
+
+      <!-- Signature card -->
+      <div class="reveal-element mb-14">
+        <div class="glass inline-block px-10 py-7 rounded-2xl">
+          <p class="text-white/35 font-inter text-xs tracking-wider uppercase mb-3">Dengan Sepenuh Hati</p>
+          <p class="text-2xl md:text-3xl font-bold text-white mb-1">KOM C &rsquo;25</p>
+          <p class="text-white/40 font-inter text-sm">Pemrograman Web Lanjutan &middot; 2025/2026</p>
+          <div class="mt-5 flex items-center justify-center gap-2">
+            <div class="h-px w-10 bg-white/15"></div>
+            <i data-lucide="heart" class="w-4 h-4 text-rose-400 fill-rose-400"></i>
+            <div class="h-px w-10 bg-white/15"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="reveal-element grid grid-cols-3 gap-4 max-w-xs mx-auto mb-20">
+        <div class="glass rounded-xl p-4 text-center">
+          <p class="text-2xl font-bold gradient-text">1</p>
+          <p class="text-white/35 font-inter text-xs mt-1">Semester</p>
+        </div>
+        <div class="glass rounded-xl p-4 text-center">
+          <p class="text-2xl font-bold gradient-text">12</p>
+          <p class="text-white/35 font-inter text-xs mt-1">Materi</p>
+        </div>
+        <div class="glass rounded-xl p-4 text-center">
+          <p class="text-2xl font-bold gradient-text">∞</p>
+          <p class="text-white/35 font-inter text-xs mt-1">Kenangan</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="relative z-10 w-full max-w-6xl mx-auto border-t border-white/5 pt-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
+
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+            <span class="text-xs font-bold text-white">PWL</span>
+          </div>
+          <div>
+            <p class="text-white/55 text-xs font-inter">Pemrograman Web Lanjutan</p>
+            <p class="text-white/25 text-xs font-inter">KOM C &rsquo;25 &middot; 2025/2026</p>
+          </div>
+        </div>
+
+        <!-- Center note -->
+        <!-- Built with gratitude, Tailwind CSS, dan sedikit trauma debugging Laravel. -->
+        <!-- php artisan make:appreciation --target=aslab --from="KOM C 25" -->
+        <div class="flex flex-col items-center gap-1">
+          <p class="text-white/18 font-inter text-xs italic">Built with gratitude &amp; Tailwind CSS ✦</p>
+          <p class="text-white/10 font-inter text-xs">dan sedikit trauma debugging Laravel 😅</p>
+        </div>
+
+        <!-- Right -->
+        <div class="text-right">
+          <p class="text-white/25 font-inter text-xs">
+            Made with <i data-lucide="heart" class="w-3 h-3 text-rose-400/50 fill-rose-400/50 inline"></i> by KOM C &rsquo;25
+          </p>
+          <p class="text-white/15 font-inter text-xs">&copy; 2026 &middot; Terima Kasih, Kak.</p>
+        </div>
+
+      </div>
+    </footer>
+
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       EASTER EGG TOAST
+  ══════════════════════════════════════════════════════════════ -->
+  <div id="easterEggToast"
+       class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] opacity-0 pointer-events-none transition-all duration-500 translate-y-4 w-[90vw] max-w-md">
+    <div class="glass-dark px-5 py-3 rounded-full flex items-center gap-3 shadow-2xl border border-white/8">
+      <span class="text-lg flex-shrink-0" id="toastEmoji">🐣</span>
+      <p class="text-white/75 font-inter text-xs leading-relaxed" id="toastMsg">Easter egg found!</p>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
